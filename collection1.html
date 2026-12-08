@@ -7,27 +7,69 @@
     <title>Collection 1 - Artworks</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Collection Page Layout */
-        .collection-page {
-            text-align: center;
-            padding: 100px 20px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 15px;
+        /* A staggered gallery wall for Collection 1 only. */
+        .collection-page.scattered-gallery {
+            box-sizing: border-box;
+            width: min(100%, 1240px);
+            margin: 0 auto;
+            padding: 28px clamp(22px, 5vw, 68px) clamp(56px, 9vw, 120px);
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            align-items: start;
+            gap: clamp(20px, 4vw, 52px) clamp(7px, 2vw, 26px);
         }
 
-        .artwork img {
-            width: 150px; /* Thumbnail size */
+        .scattered-gallery .artwork {
+            grid-column: var(--position);
+            margin-top: var(--offset, 0px);
+            min-width: 0;
+        }
+
+        .scattered-gallery .artwork img {
+            display: block;
+            width: 100%;
             height: auto;
-            margin: 10px;
-            border-radius: 10px;
-            transition: transform 0.3s;
-            cursor: pointer;
+            margin: 0;
+            border-radius: 0;
+            transition: opacity .2s ease;
         }
 
-        .artwork img:hover {
-            transform: scale(1.1);
+        .scattered-gallery .artwork img:hover {
+            opacity: .88;
+            transform: none;
+        }
+
+        .scattered-gallery .artwork:focus-visible {
+            outline: 2px solid #444;
+            outline-offset: 5px;
+        }
+
+        .scattered-gallery .artwork:nth-child(1) { --position: 2 / span 5; }
+        .scattered-gallery .artwork:nth-child(2) { --position: 9 / span 3; --offset: clamp(30px, 9vw, 115px); }
+        .scattered-gallery .artwork:nth-child(3) { --position: 1 / span 3; --offset: clamp(18px, 4vw, 52px); }
+        .scattered-gallery .artwork:nth-child(4) { --position: 5 / span 4; }
+        .scattered-gallery .artwork:nth-child(5) { --position: 10 / span 3; --offset: clamp(36px, 8vw, 100px); }
+        .scattered-gallery .artwork:nth-child(6) { --position: 3 / span 4; --offset: clamp(28px, 6vw, 78px); }
+        .scattered-gallery .artwork:nth-child(7) { --position: 8 / span 5; }
+        .scattered-gallery .artwork:nth-child(8) { --position: 1 / span 4; }
+        .scattered-gallery .artwork:nth-child(9) { --position: 7 / span 5; --offset: clamp(32px, 7vw, 90px); }
+
+        @media (max-width: 640px) {
+            .collection-page.scattered-gallery {
+                padding-inline: clamp(16px, 5vw, 30px);
+                row-gap: clamp(24px, 7vw, 42px);
+            }
+
+            .scattered-gallery .artwork:nth-child(n) { --offset: 0px; }
+            .scattered-gallery .artwork:nth-child(1) { --position: 1 / span 9; }
+            .scattered-gallery .artwork:nth-child(2) { --position: 7 / span 6; }
+            .scattered-gallery .artwork:nth-child(3) { --position: 2 / span 7; }
+            .scattered-gallery .artwork:nth-child(4) { --position: 4 / span 9; }
+            .scattered-gallery .artwork:nth-child(5) { --position: 1 / span 6; }
+            .scattered-gallery .artwork:nth-child(6) { --position: 6 / span 7; }
+            .scattered-gallery .artwork:nth-child(7) { --position: 2 / span 10; }
+            .scattered-gallery .artwork:nth-child(8) { --position: 7 / span 6; }
+            .scattered-gallery .artwork:nth-child(9) { --position: 1 / span 8; }
         }
 
         /* Lightbox Styles */
@@ -94,34 +136,34 @@
     </div>
 
     <!-- Collection Page -->
-    <section class="collection-page">
+    <section class="collection-page scattered-gallery">
         <!-- Artworks -->
         <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art1.jpg">
-            <img src="images/collection1-art1.jpg" alt="Artwork 1">
+            <img src="images/collection1-art1.jpg" alt="Artwork 1" width="2135" height="3010" decoding="async">
         </div>
         <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art2.jpg">
-            <img src="images/collection1-art2.jpg" alt="Artwork 2">
+            <img src="images/collection1-art2.jpg" alt="Artwork 2" width="1201" height="1668" decoding="async">
         </div>
         <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art3.jpg">
-            <img src="images/collection1-art3.jpg" alt="Artwork 3">
+            <img src="images/collection1-art3.jpg" alt="Artwork 3" width="1684" height="1219" loading="lazy" decoding="async">
         </div>
         <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art4.jpg">
-            <img src="images/collection1-art4.jpg" alt="Artwork 4">
+            <img src="images/collection1-art4.jpg" alt="Artwork 4" width="2297" height="3273" loading="lazy" decoding="async">
         </div>
         <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art5.jpg">
-            <img src="images/collection1-art5.jpg" alt="Artwork 5">
+            <img src="images/collection1-art5.jpg" alt="Artwork 5" width="1711" height="2457" loading="lazy" decoding="async">
         </div>
         <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art6.jpg">
-            <img src="images/collection1-art6.jpg" alt="Artwork 6">
+            <img src="images/collection1-art6.jpg" alt="Artwork 6" width="933" height="1280" loading="lazy" decoding="async">
         </div>
         <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art7.jpg">
-            <img src="images/collection1-art7.jpg" alt="Artwork 7">
+            <img src="images/collection1-art7.jpg" alt="Artwork 7" width="4936" height="3488" loading="lazy" decoding="async">
         </div>
         <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art8.jpg">
-            <img src="images/collection1-art8.jpg" alt="Artwork 8">
+            <img src="images/collection1-art8.jpg" alt="Artwork 8" width="4506" height="3466" loading="lazy" decoding="async">
         </div>
         <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art9.jpg">
-            <img src="images/collection1-art9.jpg" alt="Artwork 9">
+            <img src="images/collection1-art9.jpg" alt="Artwork 9" width="3475" height="4929" loading="lazy" decoding="async">
         </div>
     </section>
 
