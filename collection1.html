@@ -7,68 +7,36 @@
     <title>Collection 1 - Artworks</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* A scattered wall that is explored horizontally. */
-        .gallery-topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .wall-controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .wall-controls button {
-            display: grid;
-            place-items: center;
-            width: 44px;
-            height: 44px;
-            border: 0;
-            border-radius: 50%;
-            background: transparent;
-            color: #333;
-            font: 1.4rem/1 Arial, sans-serif;
-            cursor: pointer;
-        }
-
-        .wall-controls button:hover { background: #f0f0f0; }
-        .wall-controls button[aria-disabled="true"] { opacity: .35; cursor: default; }
-        .wall-controls button:focus-visible,
-        .scattered-gallery:focus-visible,
-        .scattered-gallery .artwork:focus-visible {
-            outline: 2px solid #444;
-            outline-offset: -2px;
-        }
-
-        .collection-page.scattered-gallery {
-            --wall-height: clamp(140px, calc(100vh - 146px), 780px);
-            --wall-height: clamp(140px, calc(100svh - 146px), 780px);
+        /* Paper sizes set the scale of the artworks on both walls. */
+        body .collection-page.scattered-gallery {
+            --wall-aspect: 3.45679012;
+            --wall-distance: 170px;
+            display: block;
+            position: relative;
             box-sizing: border-box;
-            width: 100%;
-            height: var(--wall-height);
-            padding: 0 clamp(22px, 5vw, 72px);
-            display: flex;
-            flex-flow: row nowrap;
-            justify-content: flex-start;
-            align-items: flex-start;
-            gap: clamp(25px, 5vw, 86px);
-            overflow-x: auto;
-            overflow-y: hidden;
-            overscroll-behavior-x: contain;
+            width: min(calc(100% - 32px), 1680px, calc(max(1px, 100vh - var(--wall-distance)) * var(--wall-aspect)));
+            --frame-width: min(calc(100% - 32px), 1680px, calc(max(1px, 100svh - var(--wall-distance)) * var(--wall-aspect)));
+            width: var(--frame-width);
+            height: auto;
+            aspect-ratio: var(--wall-aspect);
+            padding: 0;
+            margin: clamp(0px, 4vh, 36px) auto 0;
+            margin-top: max(0px, calc((100svh - 126px - var(--frame-width) / var(--wall-aspect)) / 2));
         }
 
         .scattered-gallery .artwork {
-            --tile-width: min(calc(var(--wall-height) * var(--height) * var(--ratio)), 37vw, 450px);
-            flex: 0 0 var(--tile-width);
-            margin-top: calc(var(--wall-height) * var(--y));
+            position: absolute;
+            display: grid;
+            place-items: center;
         }
 
         .scattered-gallery .artwork img {
             display: block;
             width: 100%;
-            height: auto;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            object-fit: contain;
             margin: 0;
             border-radius: 0;
             transition: opacity .2s ease;
@@ -79,28 +47,43 @@
             transform: none;
         }
 
-        .scattered-gallery .artwork:nth-child(1) { --y: .08; --height: .72; --ratio: .709; }
-        .scattered-gallery .artwork:nth-child(2) { --y: .39; --height: .47; --ratio: .720; }
-        .scattered-gallery .artwork:nth-child(3) { --y: .13; --height: .34; --ratio: 1.381; }
-        .scattered-gallery .artwork:nth-child(4) { --y: .26; --height: .63; --ratio: .702; }
-        .scattered-gallery .artwork:nth-child(5) { --y: .06; --height: .53; --ratio: .696; }
-        .scattered-gallery .artwork:nth-child(6) { --y: .36; --height: .49; --ratio: .729; }
-        .scattered-gallery .artwork:nth-child(7) { --y: .15; --height: .57; --ratio: 1.415; }
-        .scattered-gallery .artwork:nth-child(8) { --y: .51; --height: .34; --ratio: 1.300; }
-        .scattered-gallery .artwork:nth-child(9) { --y: .12; --height: .66; --ratio: .705; }
-
-        @media (max-width: 640px) {
-            .gallery-topbar { padding-right: 14px; }
-
-            .scattered-gallery .artwork {
-                --tile-width: min(calc(var(--wall-height) * var(--height) * var(--ratio)), 69vw);
-            }
+        .scattered-gallery .artwork:focus-visible {
+            outline: 2px solid #444;
+            outline-offset: 3px;
         }
 
-        @media (max-height: 390px) {
-            .collection-page.scattered-gallery {
-                --wall-height: clamp(70px, calc(100vh - 137px), 260px);
-                --wall-height: clamp(70px, calc(100svh - 137px), 260px);
+        .scattered-gallery .artwork:nth-child(1) { left: 0.7143%; top: 39.5062%; width: 7.5000%; height: 36.6667%; }
+        .scattered-gallery .artwork:nth-child(2) { left: 10.0000%; top: 4.9383%; width: 15.0000%; height: 73.3333%; }
+        .scattered-gallery .artwork:nth-child(3) { left: 26.7857%; top: 43.2099%; width: 21.2143%; height: 51.8519%; }
+        .scattered-gallery .artwork:nth-child(4) { left: 49.7857%; top: 16.0494%; width: 5.2857%; height: 25.9259%; }
+        .scattered-gallery .artwork:nth-child(5) { left: 56.8571%; top: 62.9630%; width: 5.2857%; height: 25.9259%; }
+        .scattered-gallery .artwork:nth-child(6) { left: 63.9286%; top: 34.5679%; width: 7.5000%; height: 36.6667%; }
+        .scattered-gallery .artwork:nth-child(7) { left: 73.2143%; top: 14.8148%; width: 7.5000%; height: 18.2716%; }
+        .scattered-gallery .artwork:nth-child(8) { left: 82.5000%; top: 54.3210%; width: 7.5000%; height: 18.2716%; }
+        .scattered-gallery .artwork:nth-child(9) { left: 91.7857%; top: 27.1605%; width: 7.5000%; height: 36.6667%; }
+
+        @media (max-width: 680px) and (orientation: portrait) {
+            body .collection-page.scattered-gallery {
+                --wall-aspect: 0.71428571;
+                --wall-distance: 132px;
+                margin-top: 0;
+            }
+
+            .scattered-gallery .artwork:nth-child(1) { left: 2.8571%; top: 11.5646%; width: 20.0000%; height: 20.2041%; }
+            .scattered-gallery .artwork:nth-child(2) { left: 49.5238%; top: 0.6803%; width: 40.0000%; height: 40.4082%; }
+            .scattered-gallery .artwork:nth-child(3) { left: 12.3810%; top: 44.2177%; width: 56.5714%; height: 28.5714%; }
+            .scattered-gallery .artwork:nth-child(4) { left: 76.1905%; top: 43.5374%; width: 14.0952%; height: 14.2857%; }
+            .scattered-gallery .artwork:nth-child(5) { left: 83.8095%; top: 60.5442%; width: 14.0952%; height: 14.2857%; }
+            .scattered-gallery .artwork:nth-child(6) { left: 1.9048%; top: 76.8707%; width: 20.0000%; height: 20.2041%; }
+            .scattered-gallery .artwork:nth-child(7) { left: 27.6190%; top: 80.9524%; width: 20.0000%; height: 10.0680%; }
+            .scattered-gallery .artwork:nth-child(8) { left: 52.3810%; top: 74.8299%; width: 20.0000%; height: 10.0680%; }
+            .scattered-gallery .artwork:nth-child(9) { left: 78.0952%; top: 78.2313%; width: 20.0000%; height: 20.2041%; }
+        }
+
+        @media (max-height: 450px) and (orientation: landscape) {
+            body .collection-page.scattered-gallery {
+                --wall-distance: 126px;
+                margin-top: 0;
             }
         }
 
@@ -163,43 +146,39 @@
         <a href="about.html">About</a>
     </nav>
 
-    <div class="gallery-back-row gallery-topbar">
+    <div class="gallery-back-row">
         <a class="gallery-back" href="acts-of-memory.html"><span aria-hidden="true">&larr;</span> Back</a>
-        <div class="wall-controls" role="group" aria-label="Scroll artworks">
-            <button type="button" id="wall-prev" aria-controls="artwork-wall" aria-label="Scroll left">&larr;</button>
-            <button type="button" id="wall-next" aria-controls="artwork-wall" aria-label="Scroll right">&rarr;</button>
-        </div>
     </div>
 
     <!-- Collection Page -->
-    <section class="collection-page scattered-gallery" id="artwork-wall" tabindex="0" aria-label="Collection 1 horizontal gallery">
+    <section class="collection-page scattered-gallery" aria-label="Collection 1 artworks">
         <!-- Artworks -->
-        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art1.jpg">
-            <img src="images/collection1-art1.jpg" alt="Artwork 1" width="2135" height="3010" decoding="async">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art1.jpg" data-paper-size="A4">
+            <img src="images/collection1-art1.jpg" alt="Artwork 1" width="2135" height="3010">
         </div>
-        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art2.jpg">
-            <img src="images/collection1-art2.jpg" alt="Artwork 2" width="1201" height="1668" decoding="async">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art2.jpg" data-paper-size="A2">
+            <img src="images/collection1-art2.jpg" alt="Artwork 2" width="1201" height="1668">
         </div>
-        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art3.jpg">
-            <img src="images/collection1-art3.jpg" alt="Artwork 3" width="1684" height="1219" loading="lazy" decoding="async">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art3.jpg" data-paper-size="A2">
+            <img src="images/collection1-art3.jpg" alt="Artwork 3" width="1684" height="1219">
         </div>
-        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art4.jpg">
-            <img src="images/collection1-art4.jpg" alt="Artwork 4" width="2297" height="3273" loading="lazy" decoding="async">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art4.jpg" data-paper-size="A5">
+            <img src="images/collection1-art4.jpg" alt="Artwork 4" width="2297" height="3273">
         </div>
-        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art5.jpg">
-            <img src="images/collection1-art5.jpg" alt="Artwork 5" width="1711" height="2457" loading="lazy" decoding="async">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art5.jpg" data-paper-size="A5">
+            <img src="images/collection1-art5.jpg" alt="Artwork 5" width="1711" height="2457">
         </div>
-        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art6.jpg">
-            <img src="images/collection1-art6.jpg" alt="Artwork 6" width="933" height="1280" loading="lazy" decoding="async">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art6.jpg" data-paper-size="A4">
+            <img src="images/collection1-art6.jpg" alt="Artwork 6" width="933" height="1280">
         </div>
-        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art7.jpg">
-            <img src="images/collection1-art7.jpg" alt="Artwork 7" width="4936" height="3488" loading="lazy" decoding="async">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art7.jpg" data-paper-size="A5">
+            <img src="images/collection1-art7.jpg" alt="Artwork 7" width="4936" height="3488">
         </div>
-        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art8.jpg">
-            <img src="images/collection1-art8.jpg" alt="Artwork 8" width="4506" height="3466" loading="lazy" decoding="async">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art8.jpg" data-paper-size="A5">
+            <img src="images/collection1-art8.jpg" alt="Artwork 8" width="4506" height="3466">
         </div>
-        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art9.jpg">
-            <img src="images/collection1-art9-preview.jpg" alt="Artwork 9" width="705" height="1000" loading="lazy" decoding="async">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection1-art9.jpg" data-paper-size="A4">
+            <img src="images/collection1-art9-preview.jpg" alt="Artwork 9" width="705" height="1000">
         </div>
     </section>
 
@@ -213,37 +192,6 @@
         <button id="next" class="lightbox-nav" type="button" aria-label="Next artwork">&#10095;</button>
     </div>
     <script src="gallery-lightbox.js"></script>
-    <script>
-        (() => {
-            const wall = document.getElementById('artwork-wall');
-            const previous = document.getElementById('wall-prev');
-            const next = document.getElementById('wall-next');
-            const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-            const limit = () => wall.scrollWidth - wall.clientWidth;
-            const update = () => {
-                previous.setAttribute('aria-disabled', String(wall.scrollLeft < 2));
-                next.setAttribute('aria-disabled', String(wall.scrollLeft > limit() - 2));
-            };
-            const move = (direction) => wall.scrollBy({
-                left: direction * wall.clientWidth * .66,
-                behavior: reducedMotion.matches ? 'instant' : 'smooth'
-            });
-
-            previous.addEventListener('click', () => move(-1));
-            next.addEventListener('click', () => move(1));
-            wall.addEventListener('scroll', update, { passive: true });
-            wall.addEventListener('wheel', (event) => {
-                if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-                const multiplier = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? wall.clientWidth : 1;
-                const target = Math.min(limit(), Math.max(0, wall.scrollLeft + event.deltaY * multiplier));
-                if (!event.cancelable || target === wall.scrollLeft) return;
-                event.preventDefault();
-                wall.scrollLeft = target;
-            }, { passive: false });
-            new ResizeObserver(update).observe(wall);
-            update();
-        })();
-    </script>
 </body>
 
 </html>
