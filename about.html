@@ -5,6 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Me</title>
     <link rel="stylesheet" href="style.css"> 
+    <style>
+        .about-page .profile-container {
+            flex: 0 1 clamp(280px, 34vw, 400px);
+            max-width: 400px;
+        }
+        .about-page .profile-pic {
+            width: 100%;
+            max-width: 100%;
+        }
+        @media (max-width: 768px) {
+            .about-page .profile-container {
+                flex: none;
+                width: min(100%, 320px);
+            }
+        }
+    </style>
 </head>
 <body class="about-page">
     <nav>
