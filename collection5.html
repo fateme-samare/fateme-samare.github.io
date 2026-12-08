@@ -77,6 +77,7 @@
             background: rgba(255, 255, 255, 0.6);
         }
     </style>
+    <link rel="stylesheet" href="gallery-lightbox.css">
 </head>
 
 <body>
@@ -90,71 +91,36 @@
     <!-- Collection Page -->
     <section class="collection-page">
         <!-- Artworks -->
-        <div class="artwork" onclick="openLightbox('images/collection5-art3.jpg')">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection5-art3.jpg">
             <img src="images/collection5-art3.jpg" alt="Artwork 3">
         </div>
-        <div class="artwork" onclick="openLightbox('images/collection5-art5.jpg')">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection5-art5.jpg">
             <img src="images/collection5-art5.jpg" alt="Artwork 5">
         </div>
-        <div class="artwork" onclick="openLightbox('images/collection5-art7.jpg')">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection5-art7.jpg">
             <img src="images/collection5-art7.jpg" alt="Artwork 7">
         </div>
-        <div class="artwork" onclick="openLightbox('images/collection5-art8.jpg')">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection5-art8.jpg">
             <img src="images/collection5-art8.jpg" alt="Artwork 8">
         </div>
-        <div class="artwork" onclick="openLightbox('images/collection5-art9.jpg')">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection5-art9.jpg">
             <img src="images/collection5-art9.jpg" alt="Artwork 9">
         </div>
-        <div class="artwork" onclick="openLightbox('images/collection5-art10.jpg')">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection5-art10.jpg">
             <img src="images/collection5-art10.jpg" alt="Artwork 10">
         </div>
     </section>
 
-    <!-- Lightbox Container -->
-    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-        <button id="prev" class="lightbox-nav">&#10094;</button>
-        <img id="lightbox-img" src="" alt="Enlarged Artwork">
-        <button id="next" class="lightbox-nav">&#10095;</button>
+    <!-- Artwork viewer -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer" aria-hidden="true">
+        <button id="prev" class="lightbox-nav" type="button" aria-label="Previous artwork">&#10094;</button>
+        <div class="lightbox-frame">
+            <img id="lightbox-img" class="lightbox-image" alt="">
+            <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close artwork">&times;</button>
+        </div>
+        <button id="next" class="lightbox-nav" type="button" aria-label="Next artwork">&#10095;</button>
     </div>
-
-    <!-- JavaScript for Lightbox -->
-    <script>
-        const images = [
-            'images/collection5-art3.jpg',
-            'images/collection5-art5.jpg',
-            'images/collection5-art7.jpg',
-            'images/collection5-art8.jpg',
-            'images/collection5-art9.jpg',
-            'images/collection5-art10.jpg'
-        ];
-
-        let currentIndex = 0;
-
-        function openLightbox(imageSrc) {
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImg = document.getElementById('lightbox-img');
-            currentIndex = images.indexOf(imageSrc);
-            lightboxImg.src = images[currentIndex];
-            lightbox.style.display = 'flex';
-        }
-
-        function closeLightbox() {
-            document.getElementById('lightbox').style.display = 'none';
-        }
-
-        // Next/Previous buttons
-        document.getElementById('prev').onclick = (e) => {
-            e.stopPropagation();
-            currentIndex = (currentIndex - 1 + images.length) % images.length;
-            document.getElementById('lightbox-img').src = images[currentIndex];
-        };
-
-        document.getElementById('next').onclick = (e) => {
-            e.stopPropagation();
-            currentIndex = (currentIndex + 1) % images.length;
-            document.getElementById('lightbox-img').src = images[currentIndex];
-        };
-    </script>
+    <script src="gallery-lightbox.js"></script>
 </body>
 
 </html>

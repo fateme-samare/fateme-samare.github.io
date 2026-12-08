@@ -1,0 +1,48 @@
+.lightbox .lightbox-frame {
+    position: relative;
+    display: flex;
+    flex: 0 1 auto;
+    max-width: 90vw;
+}
+.lightbox .lightbox-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(90vw, calc(100vw - 76px));
+    max-height: 90vh;
+    max-height: 90dvh;
+    object-fit: contain;
+}
+.lightbox .lightbox-close {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 50%;
+    background: rgba(0,0,0,.8);
+    color: #fff;
+    font: 30px/1 system-ui, sans-serif;
+    cursor: pointer;
+}
+.lightbox .lightbox-close:hover { background: #000; }
+.lightbox .lightbox-close:focus-visible,
+.lightbox .lightbox-nav:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+.lightbox .lightbox-nav {
+    z-index: 1;
+    min-width: 38px;
+    min-height: 44px;
+}
+@media (max-width: 480px) {
+    .lightbox #prev { left: 0; }
+    .lightbox #next { right: 0; }
+    .lightbox .lightbox-nav { font-size: 1.65rem; }
+}
