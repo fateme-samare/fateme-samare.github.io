@@ -84,6 +84,7 @@
             font-weight: 500;
         }
     </style>
+    <link rel="stylesheet" href="gallery-lightbox.css">
 </head>
 
 <body>
@@ -97,63 +98,30 @@
     <!-- Collection Page -->
     <h1 class="collection-title">A Dialogue with Käthe Kollwitz</h1>
     <section class="collection-page" aria-label="Artworks">
-        <div class="artwork" onclick="openLightbox('images/collection7-art1.jpg')">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection7-art1.jpg">
             <img src="images/collection7-art1.jpg" alt="Three shadowy figures with blue and yellow accents">
         </div>
-        <div class="artwork" onclick="openLightbox('images/collection7-art2.jpg')">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection7-art2.jpg">
             <img src="images/collection7-art2.jpg" alt="A grainy monochrome scene with several overlapping figures">
         </div>
-        <div class="artwork" onclick="openLightbox('images/collection7-art3.jpg')">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection7-art3.jpg">
             <img src="images/collection7-art3.jpg" alt="A soft monochrome scene with figures emerging from dark shapes">
         </div>
-        <div class="artwork" onclick="openLightbox('images/collection7-art4.jpg')">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection7-art4.jpg">
             <img src="images/collection7-art4.jpg" alt="Four dark figures gathered around a pale oval shape">
         </div>
     </section>
 
-    <!-- Lightbox Container -->
-    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-        <button id="prev" class="lightbox-nav">&#10094;</button>
-        <img id="lightbox-img" src="" alt="Enlarged Artwork">
-        <button id="next" class="lightbox-nav">&#10095;</button>
+    <!-- Artwork viewer -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer" aria-hidden="true">
+        <button id="prev" class="lightbox-nav" type="button" aria-label="Previous artwork">&#10094;</button>
+        <div class="lightbox-frame">
+            <img id="lightbox-img" class="lightbox-image" alt="">
+            <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close artwork">&times;</button>
+        </div>
+        <button id="next" class="lightbox-nav" type="button" aria-label="Next artwork">&#10095;</button>
     </div>
-
-    <!-- JavaScript for Lightbox -->
-    <script>
-        const images = [
-            'images/collection7-art1.jpg',
-            'images/collection7-art2.jpg',
-            'images/collection7-art3.jpg',
-            'images/collection7-art4.jpg'
-        ];
-
-        let currentIndex = 0;
-
-        function openLightbox(imageSrc) {
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImg = document.getElementById('lightbox-img');
-            currentIndex = images.indexOf(imageSrc);
-            lightboxImg.src = images[currentIndex];
-            lightbox.style.display = 'flex';
-        }
-
-        function closeLightbox() {
-            document.getElementById('lightbox').style.display = 'none';
-        }
-
-        // Next/Previous buttons
-        document.getElementById('prev').onclick = (e) => {
-            e.stopPropagation();
-            currentIndex = (currentIndex - 1 + images.length) % images.length;
-            document.getElementById('lightbox-img').src = images[currentIndex];
-        };
-
-        document.getElementById('next').onclick = (e) => {
-            e.stopPropagation();
-            currentIndex = (currentIndex + 1) % images.length;
-            document.getElementById('lightbox-img').src = images[currentIndex];
-        };
-    </script>
+    <script src="gallery-lightbox.js"></script>
 </body>
 
 </html>
