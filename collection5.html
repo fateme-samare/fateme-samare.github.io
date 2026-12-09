@@ -7,27 +7,78 @@
     <title>Drawings | Fateme Samare</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Collection Page Layout */
-        .collection-page {
-            text-align: center;
-            padding: 100px 20px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 15px;
-        }
-
-        .artwork img {
-            width: 150px; /* Thumbnail size */
+        /* Paper sizes set the scale of the artworks on both walls. */
+        body .collection-page.scattered-gallery {
+            --wall-aspect: 2.63888889;
+            --wall-distance: 170px;
+            display: block;
+            position: relative;
+            box-sizing: border-box;
+            width: min(calc(100% - 32px), 1680px, calc(max(1px, 100vh - var(--wall-distance)) * var(--wall-aspect)));
+            --frame-width: min(calc(100% - 32px), 1680px, calc(max(1px, 100svh - var(--wall-distance)) * var(--wall-aspect)));
+            width: var(--frame-width);
             height: auto;
-            margin: 10px;
-            border-radius: 10px;
-            transition: transform 0.3s;
-            cursor: pointer;
+            aspect-ratio: var(--wall-aspect);
+            padding: 0;
+            margin: clamp(0px, 4vh, 36px) auto 0;
+            margin-top: max(0px, calc((100svh - 126px - var(--frame-width) / var(--wall-aspect)) / 2));
         }
 
-        .artwork img:hover {
-            transform: scale(1.1);
+        .scattered-gallery .artwork {
+            position: absolute;
+            display: grid;
+            place-items: center;
+        }
+
+        .scattered-gallery .artwork img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            object-fit: contain;
+            margin: 0;
+            border-radius: 0;
+            transition: opacity .2s ease;
+        }
+
+        .scattered-gallery .artwork img:hover {
+            opacity: .88;
+            transform: none;
+        }
+
+        .scattered-gallery .artwork:focus-visible {
+            outline: 2px solid #444;
+            outline-offset: 3px;
+        }
+
+        .scattered-gallery .artwork:nth-child(1) { left: 1.57895%; top: 20.83333%; width: 15.63158%; height: 58.33333%; }
+        .scattered-gallery .artwork:nth-child(2) { left: 20.00000%; top: 6.94444%; width: 15.63158%; height: 29.16667%; }
+        .scattered-gallery .artwork:nth-child(3) { left: 32.10526%; top: 59.72222%; width: 15.63158%; height: 29.16667%; }
+        .scattered-gallery .artwork:nth-child(4) { left: 44.73684%; top: 22.22222%; width: 15.63158%; height: 29.16667%; }
+        .scattered-gallery .artwork:nth-child(5) { left: 62.10526%; top: 63.88889%; width: 15.63158%; height: 29.16667%; }
+        .scattered-gallery .artwork:nth-child(6) { left: 82.63158%; top: 13.88889%; width: 15.63158%; height: 29.16667%; }
+
+        @media (max-width: 680px) and (orientation: portrait) {
+            body .collection-page.scattered-gallery {
+                --wall-aspect: 0.63636364;
+                --wall-distance: 132px;
+                margin-top: 0;
+            }
+
+            .scattered-gallery .artwork:nth-child(1) { left: 2.85714%; top: 2.72727%; width: 42.42857%; height: 38.18182%; }
+            .scattered-gallery .artwork:nth-child(2) { left: 52.85714%; top: 6.36364%; width: 42.42857%; height: 19.09091%; }
+            .scattered-gallery .artwork:nth-child(3) { left: 50.00000%; top: 30.00000%; width: 42.42857%; height: 19.09091%; }
+            .scattered-gallery .artwork:nth-child(4) { left: 7.14286%; top: 46.36364%; width: 42.42857%; height: 19.09091%; }
+            .scattered-gallery .artwork:nth-child(5) { left: 52.85714%; top: 57.27273%; width: 42.42857%; height: 19.09091%; }
+            .scattered-gallery .artwork:nth-child(6) { left: 17.14286%; top: 78.18182%; width: 42.42857%; height: 19.09091%; }
+        }
+
+        @media (max-height: 450px) and (orientation: landscape) {
+            body .collection-page.scattered-gallery {
+                --wall-distance: 126px;
+                margin-top: 0;
+            }
         }
 
         /* Lightbox Styles */
@@ -94,24 +145,24 @@
     </div>
 
     <!-- Collection Page -->
-    <section class="collection-page">
+    <section class="collection-page scattered-gallery" aria-label="Drawings">
         <!-- Artworks -->
-        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection5-art3.jpg">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection5-art3.jpg" data-paper-size="A3">
             <img src="images/collection5-art3.jpg" alt="Artwork 3">
         </div>
-        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection5-art5.jpg">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection5-art5.jpg" data-paper-size="A4">
             <img src="images/collection5-art5.jpg" alt="Artwork 5">
         </div>
-        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection5-art7.jpg">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection5-art7.jpg" data-paper-size="A4">
             <img src="images/collection5-art7.jpg" alt="Artwork 7">
         </div>
-        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection5-art8.jpg">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection5-art8.jpg" data-paper-size="A4">
             <img src="images/collection5-art8.jpg" alt="Artwork 8">
         </div>
-        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection5-art9.jpg">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection5-art9.jpg" data-paper-size="A4">
             <img src="images/collection5-art9.jpg" alt="Artwork 9">
         </div>
-        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection5-art10.jpg">
+        <div class="artwork" role="button" tabindex="0" data-lightbox-src="images/collection5-art10.jpg" data-paper-size="A4">
             <img src="images/collection5-art10.jpg" alt="Artwork 10">
         </div>
     </section>
